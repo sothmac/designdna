@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, ChevronDown, Loader2, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Layers3, Link2, Loader2, Sparkles, Zap } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,8 +9,8 @@ import type { AppSettings } from "@/lib/settings";
 import type { AnalysisRow } from "@/database/analyses";
 
 const SCOPES = [
-  { id: "quick", label: "Quick Scan", desc: "Desktop · colors, typography, spacing, variables, tokens, DESIGN.md, Tailwind v4" },
-  { id: "deep", label: "Deep Scan", desc: "4 viewports · + layout, components, interaction states, motion, responsive, effects, full package" },
+  { id: "quick", label: "Quick Scan", desc: "Desktop · colors, typography, spacing, variables, tokens, DESIGN.md, Tailwind v4", icon: Zap },
+  { id: "deep", label: "Deep Scan", desc: "4 viewports · + layout, components, interaction states, motion, responsive, effects, full package", icon: Layers3 },
 ] as const;
 
 const inp = "h-9 w-full rounded-xl border border-line-strong bg-white/5 px-2 text-sm outline-none backdrop-blur focus:border-accent";
@@ -45,17 +45,17 @@ export function Home() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 pb-24 pt-20 sm:pt-28">
-      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-dim backdrop-blur"><Sparkles size={13} className="text-accent" /> Local, deterministic design intelligence</div>
-      <h1 className="font-serif text-5xl leading-[.98] tracking-tight sm:text-7xl">Read the <span className="bg-gradient-to-r from-white via-white to-accent bg-clip-text text-transparent">DNA</span> of any interface.</h1>
-      <p className="mt-6 max-w-xl text-base leading-7 text-dim">Paste a URL. DesignDNA renders it locally, measures real CSS, then distils its visual genome into tokens, a Tailwind v4 theme and a DESIGN.md your coding tools can follow.</p>
+    <main className="page-enter mx-auto max-w-5xl px-6 pb-24 pt-16 sm:pt-24">
+      <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-2 text-sm text-dim backdrop-blur"><Sparkles size={15} className="chrome-text" /> Local, deterministic design intelligence</div>
+      <h1 className="chrome-text max-w-4xl font-serif text-5xl font-medium leading-[.98] tracking-[-.055em] sm:text-7xl">Read the DNA of any<br className="hidden sm:block" /> interface.</h1>
+      <p className="mt-6 max-w-2xl text-base leading-7 text-dim sm:text-lg">Paste a URL. DesignDNA renders it locally, measures real CSS, then distils its visual genome into tokens, a Tailwind v4 theme and a DESIGN.md your coding tools can follow.</p>
 
       <form onSubmit={submit} className="mt-10" aria-label="Analyze a website">
         <label htmlFor="url" className="sr-only">Website URL</label>
-        <div className="glass flex flex-col gap-2 rounded-2xl p-2 sm:flex-row">
-          <input id="url" name="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" autoFocus autoComplete="off" spellCheck={false} inputMode="url"
-            className="h-14 w-full rounded-xl border border-transparent bg-black/10 px-4 font-mono text-base outline-none placeholder:text-faint focus:border-accent" />
-          <Button type="submit" disabled={busy || !url.trim() || !settings} className="h-14 px-6 text-base">
+        <div className={cx("liquid-panel liquid-input flex flex-col gap-2 p-2 sm:flex-row", url && "url-filled")}>
+          <div className="relative z-10 flex min-w-0 flex-1 items-center"><Link2 size={21} className="ml-4 shrink-0 text-dim" /><input id="url" name="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="" autoFocus autoComplete="off" spellCheck={false} inputMode="url"
+            className="h-16 min-w-0 flex-1 bg-transparent px-4 font-mono text-base outline-none" /><span aria-hidden className="type-placeholder">https://example.com</span></div>
+          <Button type="submit" disabled={busy || !url.trim() || !settings} className="chrome-button relative z-10 h-16 px-8 text-base">
             {busy ? <Loader2 className="animate-spin" size={18} /> : null}Analyze Website{!busy ? <ArrowRight size={18} /> : null}
           </Button>
         </div>
@@ -64,13 +64,13 @@ export function Home() {
         <div className="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Analysis scope">
           {SCOPES.map((s) => (
             <button key={s.id} type="button" role="radio" aria-checked={settings?.mode === s.id} onClick={() => set("mode", s.id)}
-            className={cx("rounded-2xl border p-4 text-left transition-all", settings?.mode === s.id ? "border-accent bg-accent/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.15)]" : "border-line bg-white/[.035] hover:border-line-strong hover:bg-white/[.07]")}>
-              <div className="text-sm font-medium">{s.label}</div><div className="mt-0.5 text-xs text-dim">{s.desc}</div>
+            className={cx("liquid-panel min-h-32 border p-5 text-left", settings?.mode === s.id ? "border-white/80 bg-white/15" : "") }>
+              <div className="relative z-10 flex items-start gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/10 text-fg shadow-inner"><s.icon size={23} /></span><span><span className="block text-xl font-semibold tracking-tight">{s.label}</span><span className="mt-1 block text-sm leading-5 text-dim">{s.desc}</span></span></div>
             </button>
           ))}
         </div>
 
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-4 flex items-center gap-1 text-sm text-dim hover:text-fg">
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-5 flex items-center gap-2 text-sm text-dim transition-colors hover:text-fg">
           <ChevronDown size={14} className={cx("transition-transform", open && "rotate-180")} />Analysis settings
         </button>
         {open && settings ? (

@@ -35,23 +35,24 @@ function Progress({ id, row, progress }: { id: string; row: AnalysisRow; progres
   const stages = progress?.stages ?? [];
   const pct = Math.round((progress?.fraction ?? 0) * 100);
   return (
-    <main className="mx-auto max-w-2xl px-6 py-20" aria-live="polite">
-      <p className="font-mono text-sm text-dim">{row.url}</p>
-      <h1 className="mt-2 text-3xl font-medium tracking-tight">{row.status === "queued" ? "Waiting for the analysis worker…" : progress?.label ?? "Starting…"}</h1>
-      <div className="mt-6 h-1 overflow-hidden rounded-full bg-raised" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Analysis progress">
-        <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
+    <main className="page-enter mx-auto max-w-2xl px-6 py-20" aria-live="polite">
+      <div className="liquid-panel p-7 sm:p-10">
+      <div className="relative z-10 flex items-center gap-5"><div className="scan-orbit"><Loader2 className="relative z-10 text-canvas" size={18} /></div><div><p className="font-mono text-sm text-dim">{row.url}</p><h1 className="mt-1 text-3xl font-medium tracking-tight">{row.status === "queued" ? "Waiting for the analysis worker…" : progress?.label ?? "Starting…"}</h1></div></div>
+      <div className="progress-track relative z-10 mt-8 h-2 rounded-full" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Analysis progress">
+        <div className="progress-fill h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 text-xs text-faint tabular">{progress?.completed.length ?? 0} of {stages.length} stages complete</p>
-      <ol className="mt-8 space-y-2">
+      <ol className="relative z-10 mt-8 space-y-2">
         {stages.map((s) => {
           const done = progress?.completed.includes(s), cur = progress?.current === s;
-          return <li key={s} className={cx("flex items-center gap-3 text-sm", done ? "text-fg" : cur ? "text-fg" : "text-faint")}>
+          return <li key={s} className={cx("flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all", done ? "bg-white/8 text-fg" : cur ? "border border-white/15 bg-white/10 text-fg" : "text-faint")}>
             {done ? <Check size={16} className="text-ok" /> : cur ? <Loader2 size={16} className="animate-spin text-accent" /> : <Circle size={16} />}{STAGE_LABELS[s]}
           </li>;
         })}
       </ol>
       {progress?.notes.length ? <ul className="mt-6 space-y-1 text-xs text-warn">{progress.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
-      <div className="mt-10"><Button variant="outline" disabled={cancelling} onClick={async () => { setCancelling(true); await api(`/api/analyses/${id}/cancel`, { method: "POST" }).catch(() => undefined); }}><X size={14} />{cancelling ? "Cancelling…" : "Cancel analysis"}</Button></div>
+      <div className="relative z-10 mt-10"><Button variant="outline" disabled={cancelling} onClick={async () => { setCancelling(true); await api(`/api/analyses/${id}/cancel`, { method: "POST" }).catch(() => undefined); }}><X size={14} />{cancelling ? "Cancelling…" : "Cancel analysis"}</Button></div>
+      </div>
     </main>
   );
 }
