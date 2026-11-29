@@ -32,11 +32,11 @@ export function Results({ id, row, result, savedEdits }: { id: string; row: Anal
   const host = (() => { try { return new URL(result.meta.finalUrl).hostname; } catch { return result.meta.finalUrl; } })();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pb-24 pt-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <main className="page-enter results-shell mx-auto max-w-6xl px-6 pb-24 pt-8">
+      <div className="liquid-panel flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
         <div className="min-w-0">
-          <p className="font-mono text-xs text-dim">{result.meta.settings.mode === "deep" ? "Deep Scan" : "Quick Scan"} · {new Date(result.meta.analyzedAt).toLocaleString()} · {(result.meta.durationMs / 1000).toFixed(1)}s</p>
-          <h1 className="mt-1 truncate text-3xl font-medium tracking-tight">{result.meta.title || host}</h1>
+          <p className="tech-label text-dim">{result.meta.settings.mode === "deep" ? "Deep Scan" : "Quick Scan"} · {new Date(result.meta.analyzedAt).toLocaleString()} · {(result.meta.durationMs / 1000).toFixed(1)}s</p>
+          <h1 className="chrome-text tech-heading mt-2 truncate text-3xl sm:text-4xl">{result.meta.title || host}</h1>
           <a href={result.meta.finalUrl} target="_blank" rel="noreferrer noopener" className="font-mono text-sm text-dim hover:text-fg">{result.meta.finalUrl}</a>
         </div>
         <div className="flex gap-2">
@@ -47,13 +47,13 @@ export function Results({ id, row, result, savedEdits }: { id: string; row: Anal
       </div>
       {savedEdits ? <p className="mt-3 rounded-ui border border-warn/40 px-3 py-2 text-sm text-warn">You have saved Playground edits. Tabs show the original analysis; exports can include either version.</p> : null}
 
-      <div role="tablist" aria-label="Analysis results" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
+      <div role="tablist" aria-label="Analysis results" className="glass mt-6 flex gap-1 overflow-x-auto rounded-2xl p-2">
         {TABS.map((t) => (
           <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls="panel" onClick={() => setTab(t)}
-            className={cx("-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm transition-colors", tab === t ? "border-accent text-fg" : "border-transparent text-dim hover:text-fg")}>{t}</button>
+            className={cx("result-tab whitespace-nowrap px-3 py-2 text-sm", tab === t ? "" : "text-dim hover:bg-white/8 hover:text-fg")}>{t}</button>
         ))}
       </div>
-      <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="pt-6">
+      <div key={tab} id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="results-panel pt-6">
         {tab === "Overview" && <OverviewTab id={id} r={result} onJump={(t) => setTab(t as Tab)} />}
         {tab === "Colors" && <ColorsTab r={result} />}
         {tab === "Typography" && <TypographyTab r={result} />}
