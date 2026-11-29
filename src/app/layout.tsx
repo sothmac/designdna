@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
+import { DnaMark } from "@/components/dna-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
@@ -11,10 +12,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" data-theme={theme} suppressHydrationWarning>
       <body className="min-h-screen">
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
+        <div aria-hidden className="ambient ambient-one" />
+        <div aria-hidden className="ambient ambient-two" />
+        <header className="sticky top-0 z-30 border-b border-white/10 bg-canvas/70 backdrop-blur-xl">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-            <Link href="/" className="flex items-center gap-2 font-medium tracking-tight">
-              <span aria-hidden className="inline-block size-2.5 rounded-full bg-accent" />DesignDNA
+            <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+              <DnaMark /> <span>Design<span className="text-accent">DNA</span></span>
             </Link>
             <nav className="flex items-center gap-1 text-sm text-dim" aria-label="Primary">
               <Link className="rounded-md px-3 py-1.5 hover:bg-raised hover:text-fg" href="/">Extract</Link>
@@ -25,10 +28,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         {children}
-        <footer className="border-t border-line">
+        <footer className="border-t border-white/10 bg-canvas/50 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-xs text-faint">
             <span>DesignDNA runs locally. Your analysis data stays on your machine.</span>
-            <span className="shrink-0 tracking-wide">A Sothmac project</span>
+            <span className="shrink-0 tracking-[0.18em] text-dim">A SOTHMAC PROJECT</span>
           </div>
         </footer>
       </body>

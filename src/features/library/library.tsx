@@ -24,7 +24,7 @@ export function Library() {
         {rows === null ? null : rows.length === 0 ? <Empty title="No analyses yet">Run your first analysis from the Extract page. Results, screenshots and exports will be saved here.</Empty> : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((r) => (
-              <li key={r.id} className="flex flex-col overflow-hidden rounded-ui border border-line bg-panel">
+              <li key={r.id} className="glass flex flex-col overflow-hidden rounded-2xl transition-transform hover:-translate-y-0.5">
                 <Link href={`/analysis/${r.id}`} className="block h-40 overflow-hidden bg-raised">
                   {r.screenshot ? <img src={`/api/analyses/${r.id}/screenshots/${r.screenshot}`} alt={`Screenshot of ${r.finalUrl ?? r.url}`} className="w-full object-cover object-top" /> : <div className="flex h-full items-center justify-center text-xs text-faint">no screenshot</div>}
                 </Link>

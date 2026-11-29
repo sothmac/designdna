@@ -5,8 +5,8 @@ import { useState } from "react";
 export function cx(...a: (string | false | null | undefined)[]) { return a.filter(Boolean).join(" "); }
 
 export function Button({ variant = "primary", className, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "outline" | "danger" }) {
-  const base = "inline-flex items-center justify-center gap-2 rounded-ui px-4 h-9 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none";
-  const v = { primary: "bg-fg text-canvas hover:opacity-90", ghost: "text-dim hover:bg-raised hover:text-fg", outline: "border border-line-strong text-fg hover:bg-raised", danger: "border border-line-strong text-danger hover:bg-raised" }[variant];
+  const base = "inline-flex items-center justify-center gap-2 rounded-xl px-4 h-9 text-sm font-medium transition-all disabled:opacity-50 disabled:pointer-events-none";
+  const v = { primary: "bg-fg text-canvas shadow-lg shadow-black/20 hover:-translate-y-px hover:bg-white", ghost: "text-dim hover:bg-white/8 hover:text-fg", outline: "border border-line-strong bg-white/5 text-fg backdrop-blur hover:border-white/40 hover:bg-white/10", danger: "border border-danger/50 bg-danger/10 text-danger hover:bg-danger/20" }[variant];
   return <button {...p} className={cx(base, v, className)} />;
 }
 
@@ -31,7 +31,7 @@ export function Section({ title, hint, children, aside }: { title: string; hint?
 }
 
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
-  return <div className="rounded-ui border border-dashed border-line-strong px-6 py-10 text-center"><p className="font-medium">{title}</p>{children ? <p className="mx-auto mt-1 max-w-md text-sm text-dim">{children}</p> : null}</div>;
+  return <div className="glass rounded-2xl border border-dashed border-line-strong px-6 py-10 text-center"><p className="font-medium">{title}</p>{children ? <p className="mx-auto mt-1 max-w-md text-sm text-dim">{children}</p> : null}</div>;
 }
 
 export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
@@ -45,7 +45,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 
 export function Table({ head, rows, className }: { head: string[]; rows: React.ReactNode[][]; className?: string }) {
   return (
-    <div className={cx("overflow-x-auto rounded-ui border border-line", className)}>
+    <div className={cx("glass overflow-x-auto rounded-2xl", className)}>
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line bg-panel text-xs text-dim"><tr>{head.map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-line last:border-0">{r.map((c, j) => <td key={j} className="px-3 py-2 align-top">{c}</td>)}</tr>)}</tbody>
@@ -55,7 +55,7 @@ export function Table({ head, rows, className }: { head: string[]; rows: React.R
 }
 
 export function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
-  return <div className="rounded-ui border border-line bg-panel p-4"><div className="text-xs text-dim">{label}</div><div className="mt-1 text-xl font-medium tabular tracking-tight">{value}</div>{sub ? <div className="mt-1 text-xs text-faint">{sub}</div> : null}</div>;
+  return <div className="glass rounded-2xl p-4"><div className="text-xs text-dim">{label}</div><div className="mt-1 text-xl font-medium tabular tracking-tight">{value}</div>{sub ? <div className="mt-1 text-xs text-faint">{sub}</div> : null}</div>;
 }
 
 export const mono = "font-mono text-[12px]";

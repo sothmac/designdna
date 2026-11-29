@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, ChevronDown, Loader2 } from "lucide-react";
+import { ArrowRight, ChevronDown, Loader2, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,7 +13,7 @@ const SCOPES = [
   { id: "deep", label: "Deep Scan", desc: "4 viewports · + layout, components, interaction states, motion, responsive, effects, full package" },
 ] as const;
 
-const inp = "h-9 w-full rounded-md border border-line-strong bg-panel px-2 text-sm outline-none focus:border-accent";
+const inp = "h-9 w-full rounded-xl border border-line-strong bg-white/5 px-2 text-sm outline-none backdrop-blur focus:border-accent";
 function Field({ label, children }: { label: string; children: React.ReactNode }) { return <label className="grid gap-1 text-xs text-dim">{label}{children}</label>; }
 
 export function Home() {
@@ -46,14 +46,15 @@ export function Home() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 pb-24 pt-20 sm:pt-28">
-      <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">Turn any website into a design system.</h1>
-      <p className="mt-5 max-w-xl text-base text-dim">Paste a URL. DesignDNA renders it in a local Chromium, measures the real CSS, and compiles tokens, a Tailwind v4 theme and a DESIGN.md your AI coding tool can follow. Nothing leaves your machine except the page request itself.</p>
+      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-dim backdrop-blur"><Sparkles size={13} className="text-accent" /> Local, deterministic design intelligence</div>
+      <h1 className="font-serif text-5xl leading-[.98] tracking-tight sm:text-7xl">Read the <span className="bg-gradient-to-r from-white via-white to-accent bg-clip-text text-transparent">DNA</span> of any interface.</h1>
+      <p className="mt-6 max-w-xl text-base leading-7 text-dim">Paste a URL. DesignDNA renders it locally, measures real CSS, then distils its visual genome into tokens, a Tailwind v4 theme and a DESIGN.md your coding tools can follow.</p>
 
       <form onSubmit={submit} className="mt-10" aria-label="Analyze a website">
         <label htmlFor="url" className="sr-only">Website URL</label>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="glass flex flex-col gap-2 rounded-2xl p-2 sm:flex-row">
           <input id="url" name="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" autoFocus autoComplete="off" spellCheck={false} inputMode="url"
-            className="h-14 w-full rounded-ui border border-line-strong bg-panel px-4 font-mono text-base outline-none placeholder:text-faint focus:border-accent" />
+            className="h-14 w-full rounded-xl border border-transparent bg-black/10 px-4 font-mono text-base outline-none placeholder:text-faint focus:border-accent" />
           <Button type="submit" disabled={busy || !url.trim() || !settings} className="h-14 px-6 text-base">
             {busy ? <Loader2 className="animate-spin" size={18} /> : null}Analyze Website{!busy ? <ArrowRight size={18} /> : null}
           </Button>
@@ -63,7 +64,7 @@ export function Home() {
         <div className="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Analysis scope">
           {SCOPES.map((s) => (
             <button key={s.id} type="button" role="radio" aria-checked={settings?.mode === s.id} onClick={() => set("mode", s.id)}
-              className={cx("rounded-ui border p-3 text-left transition-colors", settings?.mode === s.id ? "border-accent bg-raised" : "border-line hover:border-line-strong")}>
+            className={cx("rounded-2xl border p-4 text-left transition-all", settings?.mode === s.id ? "border-accent bg-accent/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.15)]" : "border-line bg-white/[.035] hover:border-line-strong hover:bg-white/[.07]")}>
               <div className="text-sm font-medium">{s.label}</div><div className="mt-0.5 text-xs text-dim">{s.desc}</div>
             </button>
           ))}
@@ -73,7 +74,7 @@ export function Home() {
           <ChevronDown size={14} className={cx("transition-transform", open && "rotate-180")} />Analysis settings
         </button>
         {open && settings ? (
-          <div className="mt-3 grid gap-3 rounded-ui border border-line p-4 sm:grid-cols-2">
+          <div className="glass mt-3 grid gap-3 rounded-2xl p-4 sm:grid-cols-2">
             <Field label="Default viewport"><select value={settings.defaultViewport} onChange={(e) => set("defaultViewport", e.target.value as AppSettings["defaultViewport"])} className={inp}>{["desktop", "laptop", "tablet", "mobile"].map((v) => <option key={v}>{v}</option>)}</select></Field>
             <Field label="Browser timeout (s)"><input type="number" min={5} max={180} value={settings.timeoutMs / 1000} onChange={(e) => set("timeoutMs", Math.min(180000, Math.max(5000, Number(e.target.value) * 1000)))} className={inp} /></Field>
             <Field label="Max analyzed elements"><input type="number" min={100} max={20000} step={100} value={settings.maxElements} onChange={(e) => set("maxElements", Math.min(20000, Math.max(100, Number(e.target.value))))} className={inp} /></Field>
@@ -89,7 +90,7 @@ export function Home() {
         {recent === null ? null : recent.length === 0 ? (
           <div className="rounded-ui border border-dashed border-line-strong px-4 py-6 text-sm text-dim">Nothing analyzed yet. Your analyses are saved on this machine and will appear here.</div>
         ) : (
-          <ul className="divide-y divide-line rounded-ui border border-line">
+          <ul className="glass divide-y divide-line overflow-hidden rounded-2xl">
             {recent.map((r) => (
               <li key={r.id}><Link href={`/analysis/${r.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-raised">
                 <div className="flex gap-0.5">{r.palette.slice(0, 5).map((c) => <span key={c} className="size-3.5 rounded-sm border border-line-strong" style={{ background: c }} />)}{r.palette.length === 0 ? <span className="size-3.5 rounded-sm border border-dashed border-line-strong" /> : null}</div>
