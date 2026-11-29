@@ -40,7 +40,6 @@ export function Home() {
     setBusy(true); setError(null);
     try {
       const analysisSettings: Partial<AppSettings> = { ...settings };
-      delete analysisSettings.theme;
       delete analysisSettings.uiLanguage;
       const { id } = await api<{ id: string }>("/api/analyses", { method: "POST", body: JSON.stringify({ url, settings: analysisSettings }) });
       router.push(`/analysis/${id}`);

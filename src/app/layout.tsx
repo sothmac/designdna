@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { copyFor, type Locale } from "@/lib/locales";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "DesignDNA — turn any website into a design system", description: "Local, deterministic design-system extraction. No AI, no accounts." };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const theme = (await cookies()).get("dd-theme")?.value === "light" ? "light" : "dark";
   const locale = ((await cookies()).get("dd-locale")?.value ?? "en") as Locale;
   const t = copyFor(locale);
   return (
-    <html lang={locale} data-theme={theme} suppressHydrationWarning>
+    <html lang={locale}>
       <body className="min-h-screen">
         <div aria-hidden className="ambient ambient-one" />
         <div aria-hidden className="ambient ambient-two" />
@@ -28,7 +26,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/">{t.extract}</Link>
               <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/library">{t.library}</Link>
               <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/settings">{t.settings}</Link>
-              <ThemeToggle initial={theme} />
             </nav>
           </div>
         </header>

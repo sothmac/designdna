@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
-
 :root, [data-theme="dark"] { --canvas: #07090d; --panel: rgb(20 24 31 / .68); --raised: rgb(36 41 51 / .74); --line: rgb(220 236 255 / .15); --line-strong: rgb(233 243 255 / .38); --fg: #f5f7fb; --dim: #bec6d4; --faint: #7e8797; --accent: #dfeaff; --accent-fg: #0a0d13; --danger: #ff8888; --ok: #a9ffd8; --warn: #ffe09a; --scrim: rgb(0 0 0 / .66); color-scheme: dark; }
-[data-theme="light"] { --canvas: #e6edf5; --panel: rgb(255 255 255 / .7); --raised: rgb(255 255 255 / .88); --line: rgb(35 49 67 / .14); --line-strong: rgb(35 49 67 / .28); --fg: #11151e; --dim: #4f5c6f; --faint: #7d899a; --accent: #243348; --accent-fg: #fff; --danger: #b91c1c; --ok: #087a54; --warn: #9a6500; --scrim: rgb(0 0 0 / .35); color-scheme: light; }
 
 @theme inline { --color-canvas: var(--canvas); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line); --color-line-strong: var(--line-strong); --color-fg: var(--fg); --color-dim: var(--dim); --color-faint: var(--faint); --color-accent: var(--accent); --color-accent-fg: var(--accent-fg); --color-danger: var(--danger); --color-ok: var(--ok); --color-warn: var(--warn); --font-sans: "Eurostile", "Avenir Next", Avenir, "Helvetica Neue", system-ui, sans-serif; --font-serif: "Eurostile", "Avenir Next", Avenir, system-ui, sans-serif; --font-mono: "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; --radius-ui: 18px; }
 
