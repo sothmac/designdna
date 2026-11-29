@@ -53,7 +53,7 @@ export function Home() {
       <form onSubmit={submit} className="mt-10" aria-label="Analyze a website">
         <label htmlFor="url" className="sr-only">Website URL</label>
         <div className={cx("liquid-panel liquid-input flex flex-col gap-2 p-2 sm:flex-row", url && "url-filled")}>
-          <div className="relative z-10 flex min-w-0 flex-1 items-center"><Link2 size={21} className="ml-4 shrink-0 text-dim" /><input id="url" name="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="" autoFocus autoComplete="off" spellCheck={false} inputMode="url"
+          <div className="relative z-10 flex min-w-0 flex-1 items-center"><Link2 size={21} className="ml-4 shrink-0 text-dim" /><input id="url" name="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="" autoComplete="off" spellCheck={false} inputMode="url"
             className="h-16 min-w-0 flex-1 bg-transparent px-4 font-mono text-base outline-none" /><span aria-hidden className="type-placeholder">https://example.com</span></div>
           <Button type="submit" disabled={busy || !url.trim() || !settings} className="chrome-button relative z-10 h-16 px-8 text-base">
             {busy ? <Loader2 className="animate-spin" size={18} /> : null}Analyze Website{!busy ? <ArrowRight size={18} /> : null}
@@ -64,7 +64,7 @@ export function Home() {
         <div className="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Analysis scope">
           {SCOPES.map((s) => (
             <button key={s.id} type="button" role="radio" aria-checked={settings?.mode === s.id} onClick={() => set("mode", s.id)}
-            className={cx("liquid-panel min-h-32 border p-5 text-left", settings?.mode === s.id ? "border-white/80 bg-white/15" : "") }>
+            className={cx("liquid-panel min-h-32 border p-5 text-left", settings?.mode === s.id ? "scan-selected" : "") }>
               <div className="relative z-10 flex items-start gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/10 text-fg shadow-inner"><s.icon size={23} /></span><span><span className="block text-xl font-semibold tracking-tight">{s.label}</span><span className="mt-1 block text-sm leading-5 text-dim">{s.desc}</span></span></div>
             </button>
           ))}
