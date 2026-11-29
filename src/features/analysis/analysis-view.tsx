@@ -35,7 +35,7 @@ function Progress({ id, row, progress }: { id: string; row: AnalysisRow; progres
   const stages = progress?.stages ?? [];
   const pct = Math.round((progress?.fraction ?? 0) * 100);
   return (
-    <main className="page-enter mx-auto max-w-2xl px-6 py-20" aria-live="polite">
+    <main className="analysis-progress page-enter mx-auto max-w-2xl px-6 py-20" aria-live="polite">
       <div className="liquid-panel p-7 sm:p-10">
       <div className="relative z-10 flex items-center gap-5"><div className="scan-orbit"><Loader2 className="relative z-10 text-canvas" size={18} /></div><div><p className="tech-label text-dim">Live scan · {row.url}</p><h1 className="chrome-text tech-heading mt-1 text-3xl sm:text-4xl">{row.status === "queued" ? "Waiting for the analysis worker…" : progress?.label ?? "Starting…"}</h1></div></div>
       <div className="progress-track relative z-10 mt-8 h-2 rounded-full" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Analysis progress">
