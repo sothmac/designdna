@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Image from "next/image";
 import Link from "next/link";
-import { DnaMark } from "@/components/dna-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
@@ -18,8 +18,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div aria-hidden className="chrome-ribbon ribbon-bottom" />
         <header className="sticky top-0 z-30 px-4 pt-4">
           <div className="liquid-panel mx-auto flex h-15 max-w-6xl items-center justify-between px-5 sm:px-7">
-            <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-              <DnaMark /> <span>Design<span className="text-accent">DNA</span></span>
+            <Link href="/" className="relative z-10 flex items-center" aria-label="DesignDNA home">
+              <Image src="/brand/designdna-chrome-helix-v2.png" alt="DesignDNA" width={180} height={60} priority className="h-10 w-auto object-contain" />
             </Link>
             <nav className="flex items-center gap-1 text-sm text-dim" aria-label="Primary">
               <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/">Extract</Link>
