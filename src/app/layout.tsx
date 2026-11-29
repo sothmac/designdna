@@ -3,14 +3,17 @@ import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { copyFor, type Locale } from "@/lib/locales";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "DesignDNA — turn any website into a design system", description: "Local, deterministic design-system extraction. No AI, no accounts." };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const theme = (await cookies()).get("dd-theme")?.value === "light" ? "light" : "dark";
+  const locale = ((await cookies()).get("dd-locale")?.value ?? "en") as Locale;
+  const t = copyFor(locale);
   return (
-    <html lang="en" data-theme={theme} suppressHydrationWarning>
+    <html lang={locale} data-theme={theme} suppressHydrationWarning>
       <body className="min-h-screen">
         <div aria-hidden className="ambient ambient-one" />
         <div aria-hidden className="ambient ambient-two" />
@@ -22,9 +25,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Image src="/brand/designdna-chrome-helix-v2.png" alt="DesignDNA" width={180} height={60} priority className="h-10 w-auto object-contain" />
             </Link>
             <nav className="flex items-center gap-1 text-sm text-dim" aria-label="Primary">
-              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/">Extract</Link>
-              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/library">Library</Link>
-              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/settings">Settings</Link>
+              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/">{t.extract}</Link>
+              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/library">{t.library}</Link>
+              <Link className="rounded-xl px-3 py-1.5 transition-all hover:bg-white/10 hover:text-fg" href="/settings">{t.settings}</Link>
               <ThemeToggle initial={theme} />
             </nav>
           </div>
