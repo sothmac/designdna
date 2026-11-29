@@ -1,9 +1,8 @@
 import type { AnalysisResult } from "@/schemas/analysis";
 import { buildActionRules, fmtAction, type ActionRule } from "@/engines/guidelines/actionable";
 import type { Lang } from "@/engines/guidelines/rules";
-import { toTailwindCss, toVariablesCss } from "./css";
 import { safeUrl, untrustedText } from "./sanitize";
-import { code, table } from "./markdown";
+import { table } from "./markdown";
 
 export type DesignProfile = "compact" | "standard" | "complete";
 export const PROFILE_BUDGETS: Record<DesignProfile, { min: number; max: number | null }> = { compact: { min: 800, max: 2500 }, standard: { min: 2500, max: 5000 }, complete: { min: 3000, max: null } };
@@ -134,4 +133,3 @@ export function phase9Sections(r: AnalysisResult, lang: Lang): { semantic: strin
   const recipes = r.recipes ? `${table(["Recipe", "×", T("Size", "Boyut"), "Padding", T("Radius", "Yarıçap"), T("bg / text", "arka plan / metin"), T("Hover", "Hover"), T("Responsive", "Responsive")], r.recipes.recipes.map((x) => [x.id, x.instances, `${x.size.widthPx}×${x.size.heightPx}`, x.padding, x.radius, `${x.background} / ${x.foreground}`, x.states.hover ? Object.entries(x.states.hover.changes).slice(0, 1).map(([k, v]) => `${k}→${v.to}`).join("") : "—", x.responsive[0] ?? "—"]))}\n\n${T("Full CSS recipes: `component-recipes.md`.", "Tam CSS tarifleri: `component-recipes.md`.")}\n` : "";
   return { semantic, composition, recipes };
 }
-void code; void toTailwindCss; void toVariablesCss;
